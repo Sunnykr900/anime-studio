@@ -15,17 +15,30 @@ export const AnimeEpisode: React.FC<AnimeEpisodeProps> = ({ cues }) => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: meta.palette.ink || '#12101A' }}>
-      {/* Visual shot timeline driven strictly by cues.json */}
-      {shots.map((shot) => (
-        <Sequence
-          key={shot.id}
-          name={`${shot.beat}: ${shot.id}`}
-          from={shot.startFrame}
-          durationInFrames={shot.durationInFrames}
-        >
-          <AnimeShot shot={shot} palette={meta.palette} />
-        </Sequence>
-      ))}
+      {/* Visual shot timeline driven strictly by cues.json.
+          Keep outgoing shot alive underneath incoming crossfade/wipe-left so cuts never flash black. */}
+      {shots.map((shot, idx) => {
+        const nextShot = shots[idx + 1];
+        const nextTrans = nextShot?.transitionIn;
+        const tailOverlap =
+          nextShot && (nextTrans === 'crossfade' || nextTrans === 'wipe-left')
+            ? Math.max(0, nextShot.transitionInFrames ?? 8)
+            : 0;
+        const safeDuration = Math.min(
+          meta.durationInFrames - shot.startFrame,
+          shot.durationInFrames + tailOverlap,
+        );
+        return (
+          <Sequence
+            key={shot.id}
+            name={`${shot.beat}: ${shot.id}`}
+            from={shot.startFrame}
+            durationInFrames={safeDuration}
+          >
+            <AnimeShot shot={shot} palette={meta.palette} />
+          </Sequence>
+        );
+      })}
 
       {/* Kinetic shout/impact typography */}
       <KineticText cues={kineticTexts} />

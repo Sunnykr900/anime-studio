@@ -22,7 +22,7 @@ export const Subtitles: React.FC<SubtitlesProps> = ({ cues, aspect, palette }) =
     extrapolateRight: 'clamp',
   });
   const opacity = Math.min(fadeIn, fadeOut);
-  const bottomPct = aspect === '9:16' ? '14%' : '7%';
+  const bottomPct = aspect === '9:16' ? '16%' : '7%';
   const fontSize = aspect === '9:16' ? 44 : 42;
   const maxWidth = aspect === '9:16' ? '86%' : '78%';
 
@@ -50,7 +50,7 @@ export const Subtitles: React.FC<SubtitlesProps> = ({ cues, aspect, palette }) =
         {active.speaker ? (
           <div
             style={{
-              fontSize: Math.round(fontSize * 0.48),
+              fontSize: Math.round(fontSize * 0.56),
               fontWeight: 700,
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
