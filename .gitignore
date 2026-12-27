@@ -1,0 +1,39 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Renders and generated outputs
+output/*
+!output/.gitkeep
+remotion-template/out/
+remotion-template/build/
+remotion-template/.remotion/
+
+# Dependencies
+node_modules/
+remotion-template/node_modules/
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Temporary working artifacts
+*.tmp
+*.log
+tmp/
+.cache/

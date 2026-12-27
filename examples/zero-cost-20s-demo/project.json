@@ -1,0 +1,99 @@
+{
+  "title": "रात की आख़िरी घंटी (Zero-Cost 20s Demo)",
+  "series": "badal-marg-demo",
+  "episodeNumber": 1,
+  "lengthSec": 20,
+  "aspect": "16:9",
+  "language": "Hindi",
+  "audience": "general young adult",
+  "assumptions": [
+    "Demo uses 5 still keyframes with Remotion camera moves only (0 Flow video credits).",
+    "Hindi dialogue timings in cues.json are estimated placeholders until voice audio is added and transcribed."
+  ],
+  "referenceBriefPath": null,
+  "status": "demo-ready",
+  "spendApprovedCalls": [],
+  "characters": [
+    {
+      "id": "char-01",
+      "name": "Aarav",
+      "sheetPath": "assets/shot_02_hero.jpg",
+      "fixedDescription": "Aarav: 26-year-old South Asian man, lean athletic build, warm medium-brown skin, messy short jet-black hair swept slightly to the left, sharp amber-brown eyes, wearing a cropped slate-blue utility jacket (#2D3B55) with copper snap buttons over a charcoal crew-neck shirt, dark olive cargo trousers, worn brown leather boots, and a burnt-orange wool scarf (#FF7A3D), carrying a small vintage brass pocket compass on a cord.",
+      "voiceId": "hi-IN-MadhurNeural",
+      "paidBatch": false
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot-01-hook",
+      "beat": "hook",
+      "durationSec": 3.0,
+      "mediaType": "still",
+      "cameraMove": "punch-in",
+      "provider": "nano-banana-3",
+      "paidImage": false,
+      "assetPath": "assets/shot_01_station.jpg",
+      "status": "ready"
+    },
+    {
+      "id": "shot-02-setup",
+      "beat": "setup",
+      "durationSec": 4.5,
+      "mediaType": "still",
+      "cameraMove": "push-in",
+      "provider": "nano-banana-3",
+      "paidImage": false,
+      "assetPath": "assets/shot_02_hero.jpg",
+      "status": "ready"
+    },
+    {
+      "id": "shot-03-turn",
+      "beat": "turn",
+      "durationSec": 4.5,
+      "mediaType": "still",
+      "cameraMove": "pan-right",
+      "provider": "nano-banana-3",
+      "paidImage": false,
+      "assetPath": "assets/shot_03_compass.jpg",
+      "status": "ready"
+    },
+    {
+      "id": "shot-04-climax",
+      "beat": "climax",
+      "durationSec": 4.0,
+      "mediaType": "still",
+      "cameraMove": "punch-in",
+      "provider": "nano-banana-3",
+      "paidImage": false,
+      "assetPath": "assets/shot_04_climax.jpg",
+      "status": "ready"
+    },
+    {
+      "id": "shot-05-payoff",
+      "beat": "payoff",
+      "durationSec": 4.0,
+      "mediaType": "still",
+      "cameraMove": "pull-out",
+      "provider": "nano-banana-3",
+      "paidImage": false,
+      "assetPath": "assets/shot_05_payoff.jpg",
+      "status": "ready"
+    }
+  ],
+  "voiceLines": [
+    { "id": "line-01", "speaker": "आरव", "provider": "local", "takes": 2, "text": "रात की आख़िरी घंटी… तीन साल बाद फिर बजी!" },
+    { "id": "line-02", "speaker": "आरव", "provider": "local", "takes": 2, "text": "इस स्टेशन पर कोई ट्रेन नहीं आती।" },
+    { "id": "line-03", "speaker": "आरव", "provider": "local", "takes": 2, "text": "पर मेरी सुई… उल्टी क्यों घूम रही है?" },
+    { "id": "line-04", "speaker": "आरव", "provider": "local", "takes": 2, "text": "रुको मत—यही हमारा रास्ता है!" },
+    { "id": "line-05", "speaker": "कथावाचक", "provider": "local", "takes": 2, "text": "अगले एपिसोड में… बादलों के उस पार कौन है?" }
+  ],
+  "sfxCues": [
+    { "id": "sfx-01", "name": "amber station bell chime", "provider": "free" },
+    { "id": "sfx-02", "name": "rain on corrugated roof", "provider": "free" },
+    { "id": "sfx-03", "name": "brass compass tick & hum", "provider": "free" },
+    { "id": "sfx-04", "name": "night train rush & whistle", "provider": "free" }
+  ],
+  "musicCues": [
+    { "id": "mus-01", "name": "sparse nocturnal tension bed", "provider": "free" }
+  ]
+}

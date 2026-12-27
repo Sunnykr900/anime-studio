@@ -1,0 +1,69 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schema/mcp.config.json",
+  "description": "Anime Studio MCP server registry. All API keys are read strictly from environment variables. No secrets are stored in this repository. Where a dedicated MCP server is not installed yet, the listed Python wrapper scripts in scripts/wrappers/ serve as safe CLI fallbacks with dry-run defaults and explicit spend confirmation.",
+  "mcpServers": {
+    "flow": {
+      "description": "Google Flow video generation (Omni Flash 1.2 / Veo 3.1 Lite) for key action shots only (3-15s). Paid credits gated by user confirmation.",
+      "transport": "stdio",
+      "command": "python3",
+      "args": ["scripts/wrappers/flow_wrapper.py", "--mcp-info"],
+      "env": {
+        "GOOGLE_FLOW_API_KEY": "${GOOGLE_FLOW_API_KEY}",
+        "GOOGLE_FLOW_BASE_URL": "${GOOGLE_FLOW_BASE_URL}",
+        "LOCAL_VIDEO_BACKEND": "${LOCAL_VIDEO_BACKEND}"
+      },
+      "costPolicy": "paid-ask-first",
+      "fallbackScript": "scripts/wrappers/flow_wrapper.py"
+    },
+    "nano-banana": {
+      "description": "Nano Banana 3 image generation for character sheets, storyboards, keyframes, and backgrounds via Google Flow or Gemini API.",
+      "transport": "stdio",
+      "command": "python3",
+      "args": ["scripts/wrappers/nano_banana_wrapper.py", "--mcp-info"],
+      "env": {
+        "NANO_BANANA_API_KEY": "${NANO_BANANA_API_KEY}",
+        "GEMINI_API_KEY": "${GEMINI_API_KEY}",
+        "GOOGLE_FLOW_API_KEY": "${GOOGLE_FLOW_API_KEY}"
+      },
+      "costPolicy": "free-tier-first-ask-for-paid-batches",
+      "fallbackScript": "scripts/wrappers/nano_banana_wrapper.py"
+    },
+    "ai-studio": {
+      "description": "Google AI Studio (Gemini API) for reference video analysis, script writing, and visual QA frame checks.",
+      "transport": "stdio",
+      "command": "python3",
+      "args": ["scripts/wrappers/ai_studio_wrapper.py", "--mcp-info"],
+      "env": {
+        "GEMINI_API_KEY": "${GEMINI_API_KEY}"
+      },
+      "costPolicy": "free-tier-first",
+      "fallbackScript": "scripts/wrappers/ai_studio_wrapper.py"
+    },
+    "tts": {
+      "description": "Text-to-speech dialogue and narration (ElevenLabs first choice; open-source Hindi-capable TTS as free fallback).",
+      "transport": "stdio",
+      "command": "python3",
+      "args": ["scripts/wrappers/tts_wrapper.py", "--mcp-info"],
+      "env": {
+        "ELEVENLABS_API_KEY": "${ELEVENLABS_API_KEY}",
+        "ELEVENLABS_DEFAULT_VOICE_ID": "${ELEVENLABS_DEFAULT_VOICE_ID}",
+        "LOCAL_TTS_ENGINE": "${LOCAL_TTS_ENGINE}"
+      },
+      "costPolicy": "free-tier-first",
+      "fallbackScript": "scripts/wrappers/tts_wrapper.py"
+    },
+    "sfx": {
+      "description": "Sound effects, ambience, and background music (ElevenLabs SFX/Music or local royalty-free library).",
+      "transport": "stdio",
+      "command": "python3",
+      "args": ["scripts/wrappers/sfx_wrapper.py", "--mcp-info"],
+      "env": {
+        "SFX_API_KEY": "${SFX_API_KEY}",
+        "ELEVENLABS_API_KEY": "${ELEVENLABS_API_KEY}",
+        "SFX_LIBRARY_DIR": "${SFX_LIBRARY_DIR}"
+      },
+      "costPolicy": "free-library-first",
+      "fallbackScript": "scripts/wrappers/sfx_wrapper.py"
+    }
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "meta": {
+    "title": "रात की आख़िरी घंटी",
+    "episodeLabel": "EPISODE 01 • ZERO-COST DEMO",
+    "language": "hi",
+    "fps": 24,
+    "width": 1920,
+    "height": 1080,
+    "aspect": "16:9",
+    "durationInFrames": 480,
+    "palette": {
+      "primary": "#1A2238",
+      "secondary": "#2D3B55",
+      "accent": "#FF7A3D",
+      "ink": "#161422",
+      "subtitleBg": "rgba(18, 16, 28, 0.78)"
+    }
+  },
+  "titleCard": {
+    "enabled": true,
+    "startFrame": 72,
+    "durationInFrames": 48,
+    "episodeLabel": "DEMO 01",
+    "title": "रात की आख़िरी घंटी",
+    "subtitle": "Zero-Cost Still + Remotion Pipeline Proof"
+  },
+  "shots": [
+    {
+      "id": "shot-01-hook",
+      "beat": "hook",
+      "startFrame": 0,
+      "durationInFrames": 72,
+      "mediaType": "still",
+      "src": "assets/shot_01_station.jpg",
+      "cameraMove": "punch-in",
+      "cameraStrength": 0.7,
+      "transitionIn": "cut",
+      "atmosphere": "rain",
+      "speedLines": {
+        "enabled": true,
+        "startFrameOffset": 0,
+        "durationInFrames": 24,
+        "color": "#FFE6C7",
+        "opacity": 0.35,
+        "density": 36
+      },
+      "flash": {
+        "enabled": true,
+        "startFrameOffset": 0,
+        "durationInFrames": 4,
+        "color": "#FFD2A8",
+        "peakOpacity": 0.75
+      },
+      "notes": "Hook: rain-swept hill station platform with a glowing amber signal bell."
+    },
+    {
+      "id": "shot-02-setup",
+      "beat": "setup",
+      "startFrame": 72,
+      "durationInFrames": 108,
+      "mediaType": "still",
+      "src": "assets/shot_02_hero.jpg",
+      "cameraMove": "push-in",
+      "cameraStrength": 0.55,
+      "transitionIn": "crossfade",
+      "transitionInFrames": 10,
+      "atmosphere": "dust",
+      "notes": "Setup: adult courier Aarav checks his brass pocket compass as the bell rings."
+    },
+    {
+      "id": "shot-03-turn",
+      "beat": "turn",
+      "startFrame": 180,
+      "durationInFrames": 108,
+      "mediaType": "still",
+      "src": "assets/shot_03_compass.jpg",
+      "cameraMove": "pan-right",
+      "cameraStrength": 0.65,
+      "transitionIn": "wipe-left",
+      "transitionInFrames": 8,
+      "atmosphere": "embers",
+      "notes": "Turn: the compass needle spins backward and projects an amber arc."
+    },
+    {
+      "id": "shot-04-climax",
+      "beat": "climax",
+      "startFrame": 288,
+      "durationInFrames": 96,
+      "mediaType": "still",
+      "src": "assets/shot_04_climax.jpg",
+      "cameraMove": "punch-in",
+      "cameraStrength": 0.9,
+      "transitionIn": "flash-white",
+      "transitionInFrames": 6,
+      "atmosphere": "embers",
+      "speedLines": {
+        "enabled": true,
+        "startFrameOffset": 0,
+        "durationInFrames": 48,
+        "color": "#FFE0B2",
+        "opacity": 0.55,
+        "density": 48
+      },
+      "shake": {
+        "enabled": true,
+        "startFrameOffset": 0,
+        "durationInFrames": 16,
+        "intensityPx": 14
+      },
+      "notes": "Climax: Aarav leaps onto the elevated track as the lantern-lit night train arrives."
+    },
+    {
+      "id": "shot-05-payoff",
+      "beat": "payoff",
+      "startFrame": 384,
+      "durationInFrames": 96,
+      "mediaType": "still",
+      "src": "assets/shot_05_payoff.jpg",
+      "cameraMove": "pull-out",
+      "cameraStrength": 0.5,
+      "transitionIn": "dip-black",
+      "transitionInFrames": 12,
+      "atmosphere": "dust",
+      "notes": "Payoff / Cliffhanger: the train doors open onto a sky-bridge city above the clouds."
+    }
+  ],
+  "subtitles": [
+    {
+      "id": "sub-01",
+      "speaker": "आरव",
+      "text": "रात की आख़िरी घंटी… तीन साल बाद फिर बजी!",
+      "startFrame": 6,
+      "endFrame": 66,
+      "words": [
+        { "word": "रात", "startFrame": 6, "endFrame": 14 },
+        { "word": "की", "startFrame": 14, "endFrame": 20 },
+        { "word": "आख़िरी", "startFrame": 20, "endFrame": 30 },
+        { "word": "घंटी…", "startFrame": 30, "endFrame": 40 },
+        { "word": "तीन", "startFrame": 40, "endFrame": 46 },
+        { "word": "साल", "startFrame": 46, "endFrame": 52 },
+        { "word": "बाद", "startFrame": 52, "endFrame": 58 },
+        { "word": "बजी!", "startFrame": 58, "endFrame": 66 }
+      ]
+    },
+    {
+      "id": "sub-02",
+      "speaker": "आरव",
+      "text": "इस स्टेशन पर कोई ट्रेन नहीं आती।",
+      "startFrame": 126,
+      "endFrame": 176,
+      "words": [
+        { "word": "इस", "startFrame": 126, "endFrame": 132 },
+        { "word": "स्टेशन", "startFrame": 132, "endFrame": 144 },
+        { "word": "पर", "startFrame": 144, "endFrame": 150 },
+        { "word": "कोई", "startFrame": 150, "endFrame": 156 },
+        { "word": "ट्रेन", "startFrame": 156, "endFrame": 164 },
+        { "word": "नहीं", "startFrame": 164, "endFrame": 170 },
+        { "word": "आती।", "startFrame": 170, "endFrame": 176 }
+      ]
+    },
+    {
+      "id": "sub-03",
+      "speaker": "आरव",
+      "text": "पर मेरी सुई… उल्टी क्यों घूम रही है?",
+      "startFrame": 192,
+      "endFrame": 276,
+      "words": [
+        { "word": "पर", "startFrame": 192, "endFrame": 202 },
+        { "word": "मेरी", "startFrame": 202, "endFrame": 212 },
+        { "word": "सुई…", "startFrame": 212, "endFrame": 228 },
+        { "word": "उल्टी", "startFrame": 228, "endFrame": 244 },
+        { "word": "क्यों", "startFrame": 244, "endFrame": 254 },
+        { "word": "घूम", "startFrame": 254, "endFrame": 264 },
+        { "word": "रही", "startFrame": 264, "endFrame": 270 },
+        { "word": "है?", "startFrame": 270, "endFrame": 276 }
+      ]
+    },
+    {
+      "id": "sub-04",
+      "speaker": "आरव",
+      "text": "रुको मत—यही हमारा रास्ता है!",
+      "startFrame": 294,
+      "endFrame": 372,
+      "words": [
+        { "word": "रुको", "startFrame": 294, "endFrame": 308 },
+        { "word": "मत—यही", "startFrame": 308, "endFrame": 328 },
+        { "word": "हमारा", "startFrame": 328, "endFrame": 348 },
+        { "word": "रास्ता", "startFrame": 348, "endFrame": 362 },
+        { "word": "है!", "startFrame": 362, "endFrame": 372 }
+      ]
+    },
+    {
+      "id": "sub-05",
+      "speaker": "कथावाचक",
+      "text": "अगले एपिसोड में… बादलों के उस पार कौन है?",
+      "startFrame": 396,
+      "endFrame": 472,
+      "words": [
+        { "word": "अगले", "startFrame": 396, "endFrame": 408 },
+        { "word": "एपिसोड", "startFrame": 408, "endFrame": 424 },
+        { "word": "में…", "startFrame": 424, "endFrame": 436 },
+        { "word": "बादलों", "startFrame": 436, "endFrame": 448 },
+        { "word": "के", "startFrame": 448, "endFrame": 454 },
+        { "word": "पार", "startFrame": 454, "endFrame": 462 },
+        { "word": "कौन", "startFrame": 462, "endFrame": 468 },
+        { "word": "है?", "startFrame": 468, "endFrame": 472 }
+      ]
+    }
+  ],
+  "kineticTexts": [
+    {
+      "id": "kin-01",
+      "text": "टन!!",
+      "startFrame": 4,
+      "durationInFrames": 30,
+      "positionX": 74,
+      "positionY": 28,
+      "color": "#FFD180",
+      "strokeColor": "#1A1424",
+      "sizePx": 108,
+      "angleDeg": -8,
+      "shake": true
+    },
+    {
+      "id": "kin-02",
+      "text": "चलो!",
+      "startFrame": 292,
+      "durationInFrames": 36,
+      "positionX": 26,
+      "positionY": 32,
+      "color": "#FF7A3D",
+      "strokeColor": "#120F1C",
+      "sizePx": 124,
+      "angleDeg": -6,
+      "shake": true
+    }
+  ],
+  "audio": {}
+}

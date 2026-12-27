@@ -1,0 +1,18 @@
+{
+  "series": "badal-marg-demo",
+  "defaultLanguage": "hi",
+  "characters": {
+    "आरव": {
+      "provider": "edge-tts",
+      "voiceId": "hi-IN-MadhurNeural",
+      "elevenLabsBackupId": "",
+      "notes": "26yo courier; steady, warm, slightly urgent adult tone"
+    },
+    "कथावाचक": {
+      "provider": "edge-tts",
+      "voiceId": "hi-IN-SwaraNeural",
+      "elevenLabsBackupId": "",
+      "notes": "Measured, atmospheric evening narrator for episode cliffhangers"
+    }
+  }
+}

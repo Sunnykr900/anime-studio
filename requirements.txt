@@ -1,0 +1,10 @@
+# Core utilities (standard library covers estimate_cost.py, wrappers, and mix.py orchestration)
+Pillow>=10.0.0
+python-dotenv>=1.0.0
+requests>=2.31.0
+
+# Optional free/open-source reference download & transcription tools:
+# yt-dlp>=2024.8.0
+# faster-whisper>=1.0.0
+# edge-tts>=6.1.0
+# google-genai>=0.3.0
