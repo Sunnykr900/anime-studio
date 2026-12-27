@@ -1,15 +1,40 @@
 export type AspectShape = '16:9' | '9:16';
 
+export type CameraAngleType =
+  | 'eye-level'
+  | 'low-angle'
+  | 'high-angle'
+  | 'worms-eye'
+  | 'birds-eye'
+  | 'dutch-tilt'
+  | 'over-the-shoulder'
+  | 'pov'
+  | 'extreme-close-up'
+  | 'two-shot'
+  | 'tracking-side'
+  | 'silhouette-backlight';
+
 export type CameraMoveType =
   | 'static'
   | 'push-in'
   | 'pull-out'
   | 'punch-in'
+  | 'zoom-to-focal'
   | 'pan-left'
   | 'pan-right'
   | 'pan-up'
   | 'pan-down'
+  | 'crane-up'
+  | 'crane-down'
+  | 'whip-pan-left'
+  | 'whip-pan-right'
+  | 'dutch-push'
   | 'drift';
+
+export interface FocalPoint {
+  x: number; // 0..100 percentage across frame width
+  y: number; // 0..100 percentage across frame height
+}
 
 export type TransitionType =
   | 'cut'
@@ -86,8 +111,13 @@ export interface ShotCue {
   mediaType: 'still' | 'video';
   src: string; // relative to public/
   layers?: ParallaxLayerSpec[]; // optional multi-layer parallax assets
+  cameraAngle?: CameraAngleType;
+  focalPoint?: FocalPoint; // target anchor for transformOrigin zooms/pushes
+  cameraTiltDeg?: number; // base or peak Dutch tilt angle in degrees
   cameraMove: CameraMoveType;
   cameraStrength?: number; // 0..1 default 0.5
+  cinemaBars?: boolean; // subtle widescreen letterbox bars for dramatic beats
+  rackFocus?: boolean; // subtle soft focus transition into sharp focus at shot start
   transitionIn?: TransitionType;
   transitionInFrames?: number;
   speedLines?: SpeedLinesSpec;

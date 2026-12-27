@@ -20,7 +20,12 @@ export const AnimeShot: React.FC<AnimeShotProps> = ({ shot, palette }) => {
     frame,
     shot.durationInFrames,
     shot.cameraStrength ?? 0.5,
+    shot.cameraTiltDeg ?? 0,
   );
+  const focalX = shot.focalPoint ? Math.max(0, Math.min(100, shot.focalPoint.x)) : 50;
+  const focalY = shot.focalPoint ? Math.max(0, Math.min(100, shot.focalPoint.y)) : 50;
+  const origin = `${focalX}% ${focalY}%`;
+
   const shake =
     shot.shake?.enabled
       ? computeShakeOffset(
@@ -30,6 +35,14 @@ export const AnimeShot: React.FC<AnimeShotProps> = ({ shot, palette }) => {
           shot.shake.intensityPx ?? 12,
         )
       : { x: 0, y: 0 };
+
+  // Subtle rack-focus pull into sharp clarity over the first 10 frames
+  const blurPx = shot.rackFocus
+    ? interpolate(frame, [0, Math.min(12, Math.max(6, Math.floor(shot.durationInFrames * 0.2)))], [6, 0], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      })
+    : 0;
 
   // Transition-in opacity / clip / overlay
   const tIn = shot.transitionIn ?? 'cut';
@@ -48,8 +61,17 @@ export const AnimeShot: React.FC<AnimeShotProps> = ({ shot, palette }) => {
         })
       : 0;
 
+  // Smooth widescreen cinema letterbox bars for dramatic beats
+  const barPct = shot.cinemaBars
+    ? interpolate(frame, [0, 8, Math.max(9, shot.durationInFrames - 8), shot.durationInFrames], [0, 8.5, 8.5, 0], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      })
+    : 0;
+
   return (
     <AbsoluteFill
+      data-camera-angle={shot.cameraAngle ?? 'eye-level'}
       style={{
         backgroundColor: palette.ink || '#12101A',
         opacity: shotOpacity,
@@ -71,7 +93,8 @@ export const AnimeShot: React.FC<AnimeShotProps> = ({ shot, palette }) => {
                   height: '100%',
                   objectFit: layer.objectFit ?? 'cover',
                   transform: layerTransform,
-                  transformOrigin: 'center center',
+                  transformOrigin: origin,
+                  filter: blurPx > 0.05 ? `blur(${blurPx.toFixed(2)}px)` : undefined,
                 }}
               />
             </AbsoluteFill>
@@ -81,7 +104,8 @@ export const AnimeShot: React.FC<AnimeShotProps> = ({ shot, palette }) => {
         <AbsoluteFill
           style={{
             transform: `translate(${cam.translateX}%, ${cam.translateY}%) translate(${shake.x}px, ${shake.y}px) scale(${cam.scale}) rotate(${cam.rotateDeg}deg)`,
-            transformOrigin: 'center center',
+            transformOrigin: origin,
+            filter: blurPx > 0.05 ? `blur(${blurPx.toFixed(2)}px)` : undefined,
           }}
         >
           {shot.mediaType === 'video' ? (
@@ -140,6 +164,34 @@ export const AnimeShot: React.FC<AnimeShotProps> = ({ shot, palette }) => {
           color={shot.flash.color}
           peakOpacity={shot.flash.peakOpacity}
         />
+      ) : null}
+
+      {/* Optional widescreen cinema bars for dramatic reveals & action peaks */}
+      {barPct > 0.1 ? (
+        <>
+          <div
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              height: `${barPct}%`,
+              backgroundColor: '#0A0812',
+              pointerEvents: 'none',
+            }}
+          />
+          <div
+            style={{
+              position: 'absolute',
+              bottom: 0,
+              left: 0,
+              right: 0,
+              height: `${barPct}%`,
+              backgroundColor: '#0A0812',
+              pointerEvents: 'none',
+            }}
+          />
+        </>
       ) : null}
     </AbsoluteFill>
   );

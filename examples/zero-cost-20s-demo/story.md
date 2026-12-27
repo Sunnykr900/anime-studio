@@ -1,6 +1,6 @@
 # रात की आख़िरी घंटी (The Last Bell of Night) — 20s Zero-Cost Demo
 
-- **Runtime:** 20 seconds (`480` frames @ `24` fps)
+- **Runtime:** 20 seconds (`480` frames @ `24` fps) — *sample demo only; real episode length is always decided by the user*
 - **Aspect:** `16:9` (`1920x1080`)
 - **Language:** Hindi (`Devanagari`)
 - **Cost:** **0 paid credits** (5 still keyframes + Remotion camera moves, parallax, speed lines, flash, particles)

@@ -9,12 +9,12 @@ Read `references/story-craft.md` before writing.
 
 ## Steps
 1. Check whether a `reference-brief.md` exists; if so, borrow **only** pacing, hook type, and structure rhythm.
-2. Expand the user's one-line idea into **five short beats**:
-   - **Hook** (first 3 seconds — visual or audio grab)
-   - **Setup** (character, want, obstacle)
-   - **Turn** (twist, discovery, stakes jump)
-   - **Climax** (decisive action/choice)
-   - **Payoff** (emotional landing + **cliffhanger** if part of a series)
+2. Expand the user's one-line idea into **five scalable beats** sized strictly to the **user's chosen duration** (seconds or minutes — never force a fixed 20s/60s limit):
+   - **Hook** (~5%, first 3 seconds on short form — visual or audio grab)
+   - **Setup** (~20% — character, want, obstacle)
+   - **Turn** (~30% — twist, discovery, stakes jump)
+   - **Climax** (~27% — decisive action/choice)
+   - **Payoff** (~18% — emotional landing + **cliffhanger** if part of a series)
 3. Write the dialogue in the target language (`Hindi` default, or `Hinglish`/`English`):
    - One short spoken line per visual shot (4–12 words typical).
    - Keep natural spoken rhythm and room for SFX pauses.

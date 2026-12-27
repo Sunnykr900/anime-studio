@@ -12,16 +12,24 @@ Every episode follows five crisp beats regardless of runtime:
 4. **Climax (55–82%):** The decisive action or emotional choice. Highest visual energy, tightest cuts, loudest SFX impact, kinetic typography on key shouts or beats.
 5. **Payoff (82–100%):** Immediate consequence or emotional landing. For standalone films, close the loop cleanly. For a series, land the beat and drop a **cliffhanger** in the final 2–4 seconds.
 
-## 2. Pacing Targets
+## 2. Scalable Pacing Formula (User Always Decides Length)
 
-| Format | Target Length | Shots / Key Moments | Avg Shot Duration | Dialogue Budget |
-|---|---:|---:|---:|---:|
-| Ultra-short proof | 20s | 4–6 shots | 3.0–5.0s | 25–40 words |
-| Reel / Short | 45–60s | 8–12 shots | 3.5–6.0s | 80–120 words |
-| Standard micro-episode | 90–120s | 12–20 shots | 4.5–7.5s | 160–240 words |
-| Long-form episode | 3–10 min | Built scene-by-scene | 4.0–8.0s | ~110–130 words/min |
+**Never force a fixed runtime.** The user chooses the exact duration in seconds or minutes — whether a 15-second teaser, 90-second episode, 5-minute chapter, or full multi-minute film. Scale your beats and shot count dynamically using these approximate ratios:
 
-Rule of thumb: **6 to 12 key moments per minute**, and **one short spoken line per picture** so subtitles stay readable and cuts breathe.
+- **Beat proportions:** Hook `~5%` (first 3s on short form) → Setup `~20%` → Turn `~30%` → Climax `~27%` → Payoff/Cliffhanger `~18%`
+- **Shot density:** ~6 to 12 key moments per minute (`length_sec ÷ 5` to `length_sec ÷ 10` shots)
+- **Dialogue pace:** ~110–130 spoken words per minute (short punchy lines, breathing space for SFX & camera moves)
+
+Example reference scales (NOT fixed caps):
+
+| Example User Choice | Approx. Shots | Avg Shot Duration | Dialogue Budget |
+|---|---:|---:|---:|
+| 20s teaser / demo | 4–6 shots | 3.0–5.0s | 25–40 words |
+| 45–60s short / Reel | 8–12 shots | 3.5–6.0s | 80–120 words |
+| 2–3 min episode | 16–30 shots | 4.5–7.5s | 220–390 words |
+| 5–12+ min episode | Scene-by-scene chapters | 4.0–8.0s | ~110–130 words/min |
+
+Rule of thumb: **one short spoken line per picture** so subtitles stay readable and **camera angles** carry the emotional shift between cuts (see `references/camera-angles.md`).
 
 ## 3. Hook Patterns That Work in the First 3 Seconds
 - **In-media-res visual paradox:** A broken object hovering in silence, an ordinary train pulling into a flooded sky, a hand catching a falling spark.

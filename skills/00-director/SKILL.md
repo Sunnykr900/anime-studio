@@ -10,7 +10,7 @@ You are the **only** skill the user calls directly. You coordinate skills `01` t
 ## Mandatory Startup Rules
 1. Read `AGENTS.md` and check current tool/credit availability before planning.
 2. Ask **at most three questions** if missing:
-   - **Length** (default: `60` seconds)
+   - **Length** (in seconds or minutes — **always decided by the user**, never force 20s/60s/1–2 min!)
    - **Shape / aspect ratio** (default: `16:9`; `9:16` for Reels/Shorts)
    - **Language** (default: `Hindi`)
 3. Fill every other gap yourself with strong defaults and explicitly list what you assumed.
@@ -18,9 +18,9 @@ You are the **only** skill the user calls directly. You coordinate skills `01` t
 
 ## Pipeline Steps
 1. **Brief & Reference Check:** Read the user prompt. If a reference link or video file is provided, run `01-reference-analyst` first.
-2. **Story:** Run `02-story-writer` to produce the 5-beat story (hook, setup, turn, climax, payoff) and dialogue. Show it to the user and wait for an OK unless they explicitly said "go".
+2. **Story:** Run `02-story-writer` to produce the scalable 5-beat story (hook, setup, turn, climax, payoff) sized to the **user's exact length**. Show it to the user and wait for an OK unless they explicitly said "go".
 3. **Characters:** Run `03-character-designer` to create original character sheets and locked word descriptions. (For a series, reuse existing entries from `series-bible.md`.)
-4. **Storyboard:** Run `04-storyboard-artist` for 6–12 key moments per minute, marking each shot as `still` (Remotion move) or `video` (action-only Flow clip).
+4. **Storyboard (Camera Angles First):** Run `04-storyboard-artist` following `references/camera-angles.md` — explicit `cameraAngle`, `focalPoint`, `cameraMove`, lens depth, and variety check (no 3 same angles in a row).
 5. **Cost Check (Mandatory Gate):** Run:
    ```bash
    python3 scripts/estimate_cost.py --project <episode_dir>/project.json
@@ -29,12 +29,12 @@ You are the **only** skill the user calls directly. You coordinate skills `01` t
 6. **Visuals:** Run `05-visual-generator` (drafts first; finals only after approval).
 7. **Voice:** Run `06-voice-and-dialogue` (two takes per line, transcribe both, keep the cleaner take, lock `voices.json`).
 8. **Sound:** Run `07-sound-designer` (SFX, ambience, music mood curve, transitions; 12–18 dB under voice).
-9. **Motion & Typography:** Run `08-motion-and-typography` to populate `cues.json` and assemble the Remotion episode.
-10. **Mix, Render & Honest QA:** Run `09-editor-and-qa` (`scripts/mix.py`, Remotion render, `ffprobe`, `scripts/frame_sheet.sh`, visual inspection, honest report).
+9. **Motion & Typography:** Run `08-motion-and-typography` to populate `cues.json` (including `cameraAngle`, `focalPoint`, `cameraTiltDeg`, `cinemaBars`, `rackFocus`) and assemble the Remotion episode.
+10. **Validate, Mix, Render & Honest QA:** Run `scripts/validate_project.py`, then `09-editor-and-qa` (`scripts/mix.py`, Remotion render, `ffprobe`, `scripts/frame_sheet.sh`, visual inspection, honest report).
 
 ## Series & Long-Form Mode
 - Maintain `series-bible.md` at the series root with world rules, palette, cast, character sheets, fixed word descriptions, `voices.json` paths, and episode list.
-- For films longer than 2 minutes, build and render **scene by scene**, then concatenate scenes with `ffmpeg` so one failed scene never forces a full rebuild.
+- Any episode can be short or long — **whatever duration the user selects**. For longer films/episodes, build and render **scene by scene**, then concatenate scenes with `ffmpeg` so one failed scene never forces a full rebuild.
 
 ## Completion Checklist
 - [ ] `project.json` reflects final status, actual spend, and paths.

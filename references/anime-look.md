@@ -23,12 +23,14 @@ Use these visual craft rules for every image, character sheet, background, and R
 - Lock the palette per scene in `project.json` and reuse episode-wide palettes via `series-bible.md`.
 - Shift colour temperature across story beats (e.g., cool desaturated teal during tension → warm amber or electric crimson at the climax).
 
-## 5. Framing & Shot Grammar
+## 5. Framing, Camera Angles & Shot Grammar
+See **`references/camera-angles.md`** for the complete cinematography, lens-feel, and focal-point guide.
+- Never repeat the same camera angle 3 shots in a row — shift scale, tilt, or vantage point deliberately on every beat.
 - Mix shot scales deliberately:
-  - **Extreme wide / establishing** (sets place and atmosphere)
-  - **Medium / two-shot** (dialogue, body language, spatial relationship)
-  - **Close-up / extreme close-up** (eyes, clenching hand, key object reveal)
-  - **Dutch tilt or low-angle** (sudden turn, threat, determination)
+  - **Extreme wide / birds-eye establishing** (sets place, scale, and atmosphere)
+  - **Medium / over-the-shoulder / two-shot** (dialogue, body language, spatial relationship)
+  - **Close-up / extreme close-up** (eyes, clenching hand, glowing prop reveal)
+  - **Dutch tilt, low-angle, or worm's-eye** (sudden turn, threat, determination, peak action)
 - Keep safe title/subtitle margins:
   - `16:9` (1920×1080): keep faces and key props inside the middle 80%; reserve bottom 16% for subtitles.
   - `9:16` (1080×1920): keep faces in the upper-middle third; reserve bottom 24% and right edge for platform UI and captions.

@@ -45,11 +45,18 @@ Every agent, subagent, and skill operating inside `anime-studio` must follow the
 - Move to final full-resolution renders only after user approval.
 - For long films or series episodes, build and render scene by scene so one failed scene never forces a full rebuild.
 
+## 9. User Decides Length (Never Fix a Hard Runtime)
+- **Length is always decided by the user** — whether 15 seconds, 45 seconds, 3 minutes, 10 minutes, or a full episode.
+- Never force a fixed 20-second, 60-second, or 1–2 minute cap.
+- Scale story beats, shot count, dialogue budget, and scene-by-scene rendering dynamically to fit the user's chosen duration.
+- Any `20s` file inside `examples/` is strictly a small sample demo to prove the pipeline works at zero cost — not a length rule.
+
 ## Workflow Defaults
 - Only `00-director` is invoked directly by the user.
 - Ask at most **three** clarifying questions when starting a project:
-  1. Length (default: `60` seconds)
-  2. Shape / aspect ratio (default: `16:9`; `9:16` for Reels/Shorts)
-  3. Language (default: `Hindi`)
+  1. **Length** (in seconds or minutes — **always user-decided**, no forced cap; ask if unspecified)
+  2. **Shape / aspect ratio** (default: `16:9`; `9:16` for Reels/Shorts)
+  3. **Language** (default: `Hindi`)
+- Prioritize **camera angles, focal points, and shot variety** (see `references/camera-angles.md`) on every storyboard and Remotion scene.
 - Fill every other missing detail with sensible creative defaults and explicitly state what you assumed.
 - Store episode state in `project.json`, character voice mapping in `voices.json`, and multi-episode continuity in `series-bible.md`.

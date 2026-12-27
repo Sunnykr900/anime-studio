@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "रात की आख़िरी घंटी",
-    "episodeLabel": "EPISODE 01 • ZERO-COST DEMO",
+    "episodeLabel": "DEMO 01 • SAMPLE PIPELINE PROOF",
     "language": "hi",
     "fps": 24,
     "width": 1920,
@@ -22,7 +22,7 @@
     "durationInFrames": 48,
     "episodeLabel": "DEMO 01",
     "title": "रात की आख़िरी घंटी",
-    "subtitle": "Zero-Cost Still + Remotion Pipeline Proof"
+    "subtitle": "Flexible Length • Camera-Angle Driven Remotion Engine"
   },
   "shots": [
     {
@@ -32,8 +32,11 @@
       "durationInFrames": 72,
       "mediaType": "still",
       "src": "assets/shot_01_station.jpg",
-      "cameraMove": "punch-in",
+      "cameraAngle": "eye-level",
+      "focalPoint": { "x": 38, "y": 32 },
+      "cameraMove": "zoom-to-focal",
       "cameraStrength": 0.7,
+      "cinemaBars": true,
       "transitionIn": "cut",
       "atmosphere": "rain",
       "speedLines": {
@@ -51,7 +54,7 @@
         "color": "#FFD2A8",
         "peakOpacity": 0.75
       },
-      "notes": "Hook: rain-swept hill station platform with a glowing amber signal bell."
+      "notes": "Hook (wide establishing -> zoom to amber bell): rain-swept hill station platform."
     },
     {
       "id": "shot-02-setup",
@@ -60,12 +63,15 @@
       "durationInFrames": 108,
       "mediaType": "still",
       "src": "assets/shot_02_hero.jpg",
-      "cameraMove": "push-in",
+      "cameraAngle": "low-angle",
+      "focalPoint": { "x": 52, "y": 24 },
+      "cameraMove": "crane-up",
       "cameraStrength": 0.55,
+      "rackFocus": true,
       "transitionIn": "crossfade",
       "transitionInFrames": 10,
       "atmosphere": "dust",
-      "notes": "Setup: adult courier Aarav checks his brass pocket compass as the bell rings."
+      "notes": "Setup (subtle low-angle crane-up to Aarav's eyes): adult courier hears the bell."
     },
     {
       "id": "shot-03-turn",
@@ -74,12 +80,16 @@
       "durationInFrames": 108,
       "mediaType": "still",
       "src": "assets/shot_03_compass.jpg",
-      "cameraMove": "pan-right",
+      "cameraAngle": "extreme-close-up",
+      "focalPoint": { "x": 50, "y": 53 },
+      "cameraTiltDeg": -4.5,
+      "cameraMove": "dutch-push",
       "cameraStrength": 0.65,
+      "rackFocus": true,
       "transitionIn": "wipe-left",
       "transitionInFrames": 8,
       "atmosphere": "embers",
-      "notes": "Turn: the compass needle spins backward and projects an amber arc."
+      "notes": "Turn (extreme close-up + Dutch push onto compass dial): needle spins backward."
     },
     {
       "id": "shot-04-climax",
@@ -88,8 +98,12 @@
       "durationInFrames": 96,
       "mediaType": "still",
       "src": "assets/shot_04_climax.jpg",
+      "cameraAngle": "tracking-side",
+      "focalPoint": { "x": 38, "y": 36 },
+      "cameraTiltDeg": 3.0,
       "cameraMove": "punch-in",
-      "cameraStrength": 0.9,
+      "cameraStrength": 0.85,
+      "cinemaBars": true,
       "transitionIn": "flash-white",
       "transitionInFrames": 6,
       "atmosphere": "embers",
@@ -107,7 +121,7 @@
         "durationInFrames": 16,
         "intensityPx": 14
       },
-      "notes": "Climax: Aarav leaps onto the elevated track as the lantern-lit night train arrives."
+      "notes": "Climax (dynamic action punch-in + tilt + cinema bars): Aarav sprints beside the train."
     },
     {
       "id": "shot-05-payoff",
@@ -116,12 +130,15 @@
       "durationInFrames": 96,
       "mediaType": "still",
       "src": "assets/shot_05_payoff.jpg",
+      "cameraAngle": "silhouette-backlight",
+      "focalPoint": { "x": 68, "y": 42 },
       "cameraMove": "pull-out",
-      "cameraStrength": 0.5,
+      "cameraStrength": 0.55,
+      "cinemaBars": true,
       "transitionIn": "dip-black",
       "transitionInFrames": 12,
       "atmosphere": "dust",
-      "notes": "Payoff / Cliffhanger: the train doors open onto a sky-bridge city above the clouds."
+      "notes": "Payoff (silhouette backlight pull-out from cloud bridge): cliffhanger reveal."
     }
   ],
   "subtitles": [

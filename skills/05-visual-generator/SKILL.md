@@ -18,9 +18,9 @@ Read `AGENTS.md` Rules 1, 2, 3, 5, and 8 before generating anything.
 ## Steps
 1. For every `still` shot, build the prompt by combining:
    - Exact **fixed word description** of every character present (from `03-character-designer`)
-   - Storyboard composition, scale, camera angle, pose, expression
-   - Lighting direction, locked scene colour palette, background depth
-   - Hand-drawn TV-anime linework & cel-shading craft notes (`references/anime-look.md`)
+   - **Camera angle & lens perspective** from `references/camera-angles.md` (angle name, wide/standard/telephoto lens feel, foreground/midground/background depth, and room around `focalPoint`)
+   - Storyboard pose, expression, and screen direction continuity (180° rule)
+   - Lighting direction, locked scene colour palette, hand-drawn TV-anime linework & cel-shading craft notes (`references/anime-look.md`)
    - Negative hygiene: `no text, no watermark, no speech bubbles, no extra fingers`
    - Zero references to existing anime, studios, artists, or real people.
 2. Call Nano Banana 3 (or `scripts/wrappers/nano_banana_wrapper.py`). Save to `<episode_dir>/assets/`.

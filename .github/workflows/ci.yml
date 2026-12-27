@@ -1,0 +1,72 @@
+name: Anime Studio CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: remotion-template/package-lock.json
+
+      - name: Install Pillow for frame-sheet check
+        run: python -m pip install --upgrade pip pillow
+
+      - name: Python & Bash syntax checks
+        run: |
+          python3 -m py_compile scripts/*.py scripts/wrappers/*.py
+          bash -n scripts/frame_sheet.sh
+
+      - name: Validate JSON files
+        run: |
+          for j in mcp.config.json remotion-template/package.json remotion-template/tsconfig.json remotion-template/src/data/sample-cues.json examples/zero-cost-20s-demo/project.json examples/zero-cost-20s-demo/voices.json examples/zero-cost-20s-demo/cues.json; do
+            python3 -m json.tool "$j" >/dev/null
+          done
+
+      - name: Run project, cinematography, asset & secret validator
+        run: |
+          python3 scripts/validate_project.py \
+            --project examples/zero-cost-20s-demo/project.json \
+            --cues examples/zero-cost-20s-demo/cues.json \
+            --assets-root remotion-template/public \
+            --scan-secrets . \
+            --strict-warnings
+
+      - name: Check zero-cost estimate, transcribe fallback, mix dry-run, and spend gate
+        run: |
+          python3 scripts/estimate_cost.py --project examples/zero-cost-20s-demo/project.json --require-zero
+          python3 scripts/transcribe.py --text "रात की आख़िरी घंटी फिर बजी!" --duration 2.5 --fps 24 --language hi --offset 0.25 >/dev/null
+          python3 scripts/mix.py --voice v.wav --music m.wav --sfx s.wav --ambience a.wav --out output/master.wav --dry-run >/dev/null
+          for w in scripts/wrappers/*.py; do
+            python3 "$w" --mcp-info >/dev/null
+          done
+          set +e
+          python3 scripts/wrappers/flow_wrapper.py --prompt "test action" --duration 4
+          RC=$?
+          set -e
+          test "$RC" -eq 3
+
+      - name: Test frame sheet contact sheet generation
+        run: |
+          ./scripts/frame_sheet.sh examples/zero-cost-20s-demo/assets output/ci_frame_sheet.jpg 3 2
+          test -f output/ci_frame_sheet.jpg
+
+      - name: Install Remotion deps, typecheck, and bundle
+        working-directory: remotion-template
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm run build
